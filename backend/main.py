@@ -21,7 +21,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from backend.api.routes import analysis, auth, bonds
+from backend.api.routes import analysis, auth, bonds, health
 from backend.core.config import FRONTEND_PATH, validate_auth_config
 from backend.db.schema import init_db
 from backend.services.sync_service import sync_all_sources
@@ -52,6 +52,7 @@ app = FastAPI(
 app.include_router(auth.router)
 app.include_router(analysis.router)
 app.include_router(bonds.router)
+app.include_router(health.router)
 
 
 # ============================================================================
